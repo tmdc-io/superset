@@ -1,9 +1,9 @@
-{{- if .Values.ingress.enabled }}
+{{- if and .Values.ingress.enabled (kindIs "string" .Values.ingress.tls) .Values.ingress.tls }}
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: {{ .Values.ingress.tls | replace "." "-" }}
-  namespace: dataos-system
+  namespace: {{ .Release.Namespace }}
 spec:
   dnsNames:
     - {{ index .Values.ingress.hosts 0 }}
